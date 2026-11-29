@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sleepy Shark Tech Consulting</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Senior engineering firm for backend platforms, cloud infrastructure and applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a calm, wide editorial grid; the one bold moment is the hero's production-record readout, styled like an ops console. */
+:root{
+  --bg:#EEF3F4; --surface:#FFFFFF; --ink:#0D1C26; --muted:#4D6270; --line:#CFDCE0;
+  --accent:#0B6E73; --accent-ink:#FFFFFF; --signal:#D9822B; --band:#0D1C26; --band-ink:#E3EDF0; --band-muted:#93AAB4;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --max:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#09141B; --surface:#0F1E27; --ink:#DCE7EB; --muted:#8FA6B0; --line:#1F3440;
+  --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#09141B; --surface:#0F1E27; --ink:#DCE7EB; --muted:#8FA6B0; --line:#1F3440;
+  --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:var(--max);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-0.02em}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:62ch}
+section{padding-block:clamp(56px,8vw,96px)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:720px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+
+/* nav */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14.5px}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:8px 16px;font-size:14px}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;margin-block:18px 22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.facts span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-right:8px;vertical-align:middle}
+
+/* readout: production record */
+.readout{background:var(--band);color:var(--band-ink);border-radius:18px;padding:22px;font-family:var(--mono);font-size:13px;margin:0}
+.readout-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--band-ink) 16%,transparent);color:var(--band-muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.readout-top b{color:var(--band-ink);font-weight:500}
+.rows{display:grid}
+.r{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-block:14px;border-bottom:1px dashed color-mix(in srgb,var(--band-ink) 14%,transparent)}
+.r:last-child{border-bottom:0;padding-bottom:2px}
+.r .sys{color:var(--band-ink);font-weight:500}
+.r .sys small{display:block;color:var(--band-muted);font-weight:400;font-size:12px;margin-top:2px}
+.r .val{font-family:var(--display);font-size:24px;font-weight:800;color:var(--signal);text-align:right;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.r .val small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--band-muted);letter-spacing:.04em}
+.readout-top .ok{display:inline-flex;align-items:center;gap:6px;color:#5FD39A}
+.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+@media (prefers-reduced-motion:no-preference){.ok::before{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* clients */
+.clients{border-block:1px solid var(--line);padding-block:30px}
+.clients .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px}
+.clients .label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex-basis:100%}
+.clients .name{font-family:var(--display);font-weight:700;font-size:clamp(18px,2vw,23px);letter-spacing:-.01em;color:var(--ink);opacity:.82}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.svc{background:var(--surface);padding:30px 28px;display:grid;gap:12px;align-content:start}
+.svc h3{font-size:22px;font-weight:700}
+.svc p{color:var(--muted)}
+.svc .stack{font-family:var(--mono);font-size:12.5px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px}
+.svc .stack span{border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+@media (max-width:760px){.svc-grid{grid-template-columns:1fr}}
+
+/* offers */
+.offers{background:var(--band);color:var(--band-ink)}
+.offers .eyebrow{color:var(--signal)}
+.offers .lede{color:var(--band-muted)}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offer{border:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.offer.feature{border-color:var(--signal)}
+.offer .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--band-muted);text-transform:uppercase;letter-spacing:.08em}
+.offer h3{font-size:25px;font-weight:700}
+.offer .price{font-family:var(--display);font-size:38px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.offer .price small{font-family:var(--body);font-size:14px;font-weight:400;color:var(--band-muted);letter-spacing:0}
+.offer ul{margin:0;padding-left:18px;color:var(--band-muted);display:grid;gap:6px;font-size:15px}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.offer .btn.ghost{color:var(--band-ink);border-color:color-mix(in srgb,var(--band-ink) 30%,transparent)}
+.offer .btn.primary{background:var(--signal);color:#1A0E03}
+@media (max-width:960px){.offer-grid{grid-template-columns:1fr}}
+
+/* work */
+.cases{display:grid;gap:0;border-top:1px solid var(--line)}
+.case{display:grid;grid-template-columns:220px 1fr 220px;gap:28px;padding-block:30px;border-bottom:1px solid var(--line)}
+.case>*{min-width:0}
+.case .who{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2}
+.case .who small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+.case h3{font-size:19px;font-weight:600;font-family:var(--body);letter-spacing:0;margin-bottom:8px}
+.case p{color:var(--muted)}
+.case .nums{display:grid;gap:10px;align-content:start}
+.num{display:grid}
+.num b{font-family:var(--display);font-size:28px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.num span{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.case{grid-template-columns:1fr;gap:12px}.case .nums{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+
+/* agencies */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.split>*{min-width:0}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.checks svg{width:22px;height:22px;color:var(--accent)}
+.checks b{display:block;margin-bottom:2px}
+.checks span{color:var(--muted);font-size:15px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* integrations */
+.integr{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.integr span{font-family:var(--mono);font-size:13.5px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.step{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:2px solid var(--ink)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:13px;color:var(--accent)}
+.step h3{font-size:19px;font-weight:700}
+.step p{color:var(--muted);font-size:15px}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.contact-card>*{min-width:0}
+.contact-card h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.mail{font-family:var(--mono);font-size:16px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;user-select:all;word-break:break-all}
+.copied{font-size:13px;color:var(--accent);min-height:1em}
+dl.company{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14.5px;align-content:start}
+dl.company dt{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+dl.company dd{margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.contact-card{grid-template-columns:1fr}}
+
+footer{padding-block:34px 48px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* industries */
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}
+.ind div{display:grid;gap:4px;align-content:start}
+.ind .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ind .n{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.8vw,21px);letter-spacing:-.01em;line-height:1.3}
+@media (max-width:860px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.offer .term{font-family:var(--display);font-size:22px;font-weight:700;color:var(--signal)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sleepy Shark Tech Consulting, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--ink)"/><path d="M6 22c4-1 6-9 13-13-1 4 0 9 7 13H6z" fill="var(--bg)"/><path d="M5 25.2c2.2 0 2.2-1.4 4.4-1.4s2.2 1.4 4.4 1.4 2.2-1.4 4.4-1.4 2.2 1.4 4.4 1.4 2.2-1.4 4.4-1.4" stroke="var(--signal)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      Sleepy Shark Tech
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#start">Ways to start</a></li>
+      <li><a href="#agencies">For agencies</a></li>
+    </ul>
+    <a class="btn primary sm" href="#contact">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Backend · Cloud · Applied AI</p>
+        <h1>Senior engineering for the systems <em>your revenue runs on.</em></h1>
+        <p class="lede">Sleepy Shark Tech is a senior engineering firm. We design, rebuild and run backend platforms, AWS infrastructure and AI features for companies where an outage or a slow launch costs real money. Our engineers have shipped production systems for J.P. Morgan, Upwork, Warner Bros. and AstraZeneca.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Book a 15-minute call</a>
+          <a class="btn ghost" href="#work">See selected work</a>
+        </div>
+        <div class="facts"><span>Senior engineers only</span><span>Fixed-scope engagements</span><span>Your tools, your working hours</span></div>
+      </div>
+
+      <figure class="readout" aria-label="Production record from past engagements">
+        <div class="readout-top"><span>Production record</span><b class="ok">All systems shipped</b></div>
+        <div class="rows">
+          <div class="r"><div class="sys">Analytics service rebuild<small>Upwork · zero-downtime migration</small></div><div class="val">100M+<small>records</small></div></div>
+          <div class="r"><div class="sys">Availability after rebuild<small>error rate under 0.2%</small></div><div class="val">99.9%+<small>uptime</small></div></div>
+          <div class="r"><div class="sys">Ad product launches<small>Upwork · design to delivery</small></div><div class="val">~$20M<small>annual revenue</small></div></div>
+          <div class="r"><div class="sys">Clinical AI platform<small>OncoNav · LGPD-compliant</small></div><div class="val">40+<small>backend modules</small></div></div>
+          <div class="r"><div class="sys">Flight scheduling engine<small>AutoEscala · 22 aircraft</small></div><div class="val">3–4 h<small>saved per day</small></div></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="clients">
+    <div class="wrap">
+      <p class="label" style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px">Where our engineers have delivered</p>
+      <div class="ind">
+        <div><span class="k">Financial services</span><span class="n">J.P. Morgan</span></div>
+        <div><span class="k">Marketplaces</span><span class="n">Upwork</span></div>
+        <div><span class="k">Healthcare &amp; life sciences</span><span class="n">AstraZeneca · OncoNav</span></div>
+        <div><span class="k">Media &amp; entertainment</span><span class="n">Warner Bros.</span></div>
+        <div><span class="k">Fraud prevention</span><span class="n">Clearsale</span></div>
+        <div><span class="k">Commerce</span><span class="n">Turbo Partners · Match Worn Shirt</span></div>
+        <div><span class="k">Aviation</span><span class="n">AutoEscala</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Services</p>
+        <h2>Four kinds of work, done by people who have done them at scale.</h2>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <h3>Backend architecture</h3>
+          <p>APIs, data models and services that hold up under real traffic. We design from scratch, or take over a platform that has outgrown its first version and migrate it without downtime.</p>
+          <div class="stack"><span>Node.js / NestJS</span><span>Python / FastAPI</span><span>Java / Spring</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
+        </article>
+        <article class="svc">
+          <h3>Cloud cost and reliability</h3>
+          <p>We find what you overpay for and what will page you at 3 a.m.: idle capacity, missing alarms, single points of failure, and infrastructure nobody can rebuild. Then we codify it in Terraform.</p>
+          <div class="stack"><span>AWS</span><span>EKS</span><span>RDS</span><span>DynamoDB</span><span>IAM</span><span>Terraform</span></div>
+        </article>
+        <article class="svc">
+          <h3>Applied AI</h3>
+          <p>LLM features that survive production, with retrieval, structured outputs, evals, cost limits and fallbacks. Where a trained model beats a prompt, we build that instead, as we did for clinical triage.</p>
+          <div class="stack"><span>OpenAI</span><span>Anthropic</span><span>RAG</span><span>LightGBM</span><span>Evals</span></div>
+        </article>
+        <article class="svc">
+          <h3>Embedded senior engineers</h3>
+          <p>Engineers who join your standups, your repo and your on-call rotation, and own outcomes from the first week. One contract with our firm, continuity when someone is out, and the same people month after month.</p>
+          <div class="stack"><span>Long-term</span><span>Your tools</span><span>Your hours</span></div>
+        </article>
+      </div>
+      <div class="integr" aria-label="Integrations we have shipped">
+        <span>Stripe</span><span>Shopify</span><span>Snowflake</span><span>Google SSO</span><span>Auth0</span><span>OAuth2</span><span>GitHub Actions</span><span>WhatsApp Business</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Selected work</p>
+        <h2>Production systems, from enterprise finance to an airfield hangar.</h2>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <div class="who">Upwork<small>MARKETPLACE</small></div>
+          <div>
+            <h3>Rebuilt a high-volume analytics service and led ad product launches</h3>
+            <p>Migrated a stats service off its legacy stack while it kept serving production load, with zero downtime. Wrote the technical design docs and owned delivery end to end for several ad product launches.</p>
+          </div>
+          <div class="nums">
+            <div class="num"><b>100M+</b><span>records processed</span></div>
+            <div class="num"><b>99.9%+</b><span>uptime, under 0.2% errors</span></div>
+            <div class="num"><b>~$20M</b><span>annual revenue tied to launches</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="who">J.P. Morgan<small>FINANCIAL SERVICES · VIA BLISS APPLICATIONS</small></div>
+          <div>
+            <h3>Enterprise portfolio gateway</h3>
+            <p>Built features for a portfolio gateway inside a globally distributed team, across a C# and Angular stack. Owned feature delivery and ran stakeholder demos.</p>
+          </div>
+          <div class="nums">
+            <div class="num"><b>C# · Angular</b><span>enterprise stack</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="who">OncoNav<small>CLINICAL AI</small></div>
+          <div>
+            <h3>Multi-tenant oncology navigation platform</h3>
+            <p>Backend architecture for a clinical SaaS: a NestJS backend, a FastAPI AI service, and a four-layer triage stack that runs clinical rules, validated scores and a LightGBM model. Encrypted patient data under LGPD, TISS billing and full audit logs, on AWS through Terraform.</p>
+          </div>
+          <div class="nums">
+            <div class="num"><b>40+</b><span>backend modules</span></div>
+            <div class="num"><b>47</b><span>data models with audit logging</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="who">AutoEscala<small>AVIATION</small></div>
+          <div>
+            <h3>Daily flight scheduling for an air club</h3>
+            <p>Builds the club's daily schedule automatically, with checks for weight and balance, 50-hour inspections and instructor duty limits under aviation labor law. It includes a front-desk agenda and a live board in the hangar.</p>
+          </div>
+          <div class="nums">
+            <div class="num"><b>22</b><span>aircraft and 4 simulators</span></div>
+            <div class="num"><b>3–4 h</b><span>of manual scheduling saved daily</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="who">Turbo Partners<small>E-COMMERCE</small></div>
+          <div>
+            <h3>First commercial Shopify app, from zero to production</h3>
+            <p>Delivered a Shopify app that unifies commerce data and metrics for merchants, and led the engineering team behind it, with clients in the US, Portugal and Uruguay.</p>
+          </div>
+          <div class="nums">
+            <div class="num"><b>3</b><span>countries served</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="offers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Ways to start</p>
+        <h2>Begin with a defined problem and a fixed price.</h2>
+        <p class="lede">Most long-term clients started with one of these. Scope and price are agreed in writing before we begin, and you own everything we produce.</p>
+      </div>
+      <div class="offer-grid">
+        <article class="offer feature">
+          <div class="meta"><span>Sprint</span><span>3 weeks</span></div>
+          <h3>AI integration sprint</h3>
+          <div class="term">Fixed scope, fixed price</div>
+          <ul>
+            <li>We scope one LLM feature with you in week one</li>
+            <li>Shipped to production behind a feature flag</li>
+            <li>Evals, cost limits and fallbacks included</li>
+            <li>Handover docs so your team can own it</li>
+          </ul>
+          <a class="btn primary" href="#contact">Plan a sprint</a>
+        </article>
+        <article class="offer">
+          <div class="meta"><span>Review</span><span>1 week</span></div>
+          <h3>AWS cost and reliability review</h3>
+          <div class="term">Fixed scope, fixed price</div>
+          <ul>
+            <li>Cost review across compute, storage and data transfer</li>
+            <li>Alarms, failure paths and recovery checked against your traffic</li>
+            <li>A ranked list of fixes with estimated monthly savings</li>
+            <li>A walkthrough with your engineers</li>
+          </ul>
+          <a class="btn ghost" href="#contact">Book a review</a>
+        </article>
+        <article class="offer">
+          <div class="meta"><span>Ongoing</span><span>Monthly</span></div>
+          <h3>Embedded engineering team</h3>
+          <div class="term">Monthly retainer</div>
+          <ul>
+            <li>One or more senior engineers on your team, full time</li>
+            <li>Working your hours, in your tools</li>
+            <li>Continuity cover and a single invoice from our firm</li>
+            <li>Scale up or down as your roadmap changes</li>
+          </ul>
+          <a class="btn ghost" href="#contact">Discuss a team</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="agencies">
+    <div class="wrap split">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">For agencies</p>
+        <h2>Senior capacity under your brand.</h2>
+        <p class="lede">Agencies bring us in when they win backend, cloud or AI work that needs senior people fast. Our engineers deliver under your name, and you keep the client relationship.</p>
+        <div class="cta-row"><a class="btn primary" href="#contact">Talk about a partnership</a></div>
+      </div>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><b>A fixed partner rate</b><span>You know your margin on every engineer before you quote your client.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><b>Your process, your tools</b><span>We use your Slack, Jira, repos and email domain if you want us to.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><b>Your clients stay yours</b><span>We never approach your clients directly, during or after the project.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><b>Senior only</b><span>Every engineer we place has run production systems on their own.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How an engagement runs</p>
+        <h2>From first call to handover.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Intro call</h3><p>Fifteen minutes on what you're building and where it hurts. If we're not the right fit, we'll say so.</p></div>
+        <div class="step"><h3>Written scope</h3><p>A short proposal with deliverables, timeline and a fixed price or a monthly rate.</p></div>
+        <div class="step"><h3>Delivery</h3><p>Work in your repo, weekly demos, and a shared channel where you can always reach us.</p></div>
+        <div class="step"><h3>Handover</h3><p>Docs, runbooks and a walkthrough, so your team owns what we built.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 style="margin-top:12px">Tell us what you're building.</h2>
+          <p class="lede" style="margin-top:14px">A few lines about your product, the problem and your timeline is enough. We reply within one business day.</p>
+          <div class="mailrow">
+            <span class="mail" id="mail">hello@sleepyshark.tech</span>
+            <button class="btn ghost sm" id="copy" type="button">Copy address</button>
+            <span class="copied" id="copied" aria-live="polite"></span>
+          </div>
+        </div>
+        <dl class="company">
+          <dt>Company</dt><dd>Sleepy Shark Tech Consulting<br>(Shark &amp; Petersons LTDA)</dd>
+          <dt>Office</dt><dd>Av. Paulista, 1471, sala 1110<br>São Paulo, SP, Brazil</dd>
+          <dt>Tax ID</dt><dd>CNPJ 49.559.091/0001-99</dd>
+          <dt>Founded</dt><dd>2023</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Sleepy Shark Tech Consulting</span><span>Backend · Cloud · Applied AI · Embedded teams</span></div>
+</footer>
+
+<script>
+document.getElementById("copy").addEventListener("click",function(){
+  var t=document.getElementById("mail").textContent, c=document.getElementById("copied");
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("mail"));var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent="Selected. Press Ctrl+C or ⌘C."}
+  try{navigator.clipboard.writeText(t).then(function(){c.textContent="Copied"},sel)}catch(e){sel()}
+});
+</script>
+</body>
+</html>
