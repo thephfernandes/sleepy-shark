@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sleepy Shark Tech Consulting</title>
+<title>SleepyShark Tech Consulting</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://sleepyshark.tech/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sleepyshark.tech/">
-<meta property="og:title" content="Sleepy Shark Tech Consulting">
+<meta property="og:title" content="SleepyShark Tech Consulting">
 <meta property="og:description" content="Senior engineering for the systems your revenue runs on: backend platforms, cloud infrastructure and applied AI.">
 <meta property="og:image" content="https://sleepyshark.tech/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,14 +24,14 @@
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --max:1120px;
+  --max:1120px; --logo-filter:grayscale(1) brightness(0);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#09141B; --surface:#0F1E27; --ink:#DCE7EB; --muted:#8FA6B0; --line:#1F3440;
-  --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; color-scheme:dark}}
+  --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; --logo-filter:grayscale(1) brightness(0) invert(.9); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#09141B; --surface:#0F1E27; --ink:#DCE7EB; --muted:#8FA6B0; --line:#1F3440;
-  --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; color-scheme:dark}
+  --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; --logo-filter:grayscale(1) brightness(0) invert(.9); color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -130,6 +130,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 .case .who small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
 .case h3{font-size:19px;font-weight:600;font-family:var(--body);letter-spacing:0;margin-bottom:8px}
 .case p{color:var(--muted)}
+.case p+p{margin-top:8px}
+.case p strong{color:var(--ink);font-weight:600}
 .case .nums{display:grid;gap:10px;align-content:start}
 .num{display:grid}
 .num b{font-family:var(--display);font-size:28px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
@@ -181,14 +183,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .ind .n{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.8vw,21px);letter-spacing:-.01em;line-height:1.3}
 @media (max-width:860px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .offer .term{font-family:var(--display);font-size:22px;font-weight:700;color:var(--signal)}
+
+/* client logo carousel */
+.clients{padding-block:30px 26px}
+.clients-label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:marquee 45s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track li{display:grid;justify-items:center;gap:10px;padding-inline:clamp(24px,4vw,48px);min-width:200px}
+.lg{height:48px;display:flex;align-items:center;color:var(--ink);opacity:.85}
+.lg-img{filter:var(--logo-filter);display:block;max-width:none}
+.marquee-track .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.wm{font-family:var(--display);font-size:26px;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.wm-clear{font-weight:500}.wm-clear b{font-weight:800}
+.wm-turbo{font-weight:800;font-style:italic;letter-spacing:.02em;font-size:22px}.wm-turbo i{font-weight:500;font-size:13px;letter-spacing:.2em;margin-left:6px;font-style:normal}
+.wm-mws{font-weight:700;font-size:23px}
+.wm-onco{font-weight:600}
+.wm-auto{font-weight:800;font-size:24px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:24px}.marquee-track li[aria-hidden]{display:none}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section[id],main[id]{scroll-margin-top:72px}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Sleepy Shark Tech Consulting, home">
+    <a class="brand" href="#top" aria-label="SleepyShark, home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--ink)"/><path d="M6 22c4-1 6-9 13-13-1 4 0 9 7 13H6z" fill="var(--bg)"/><path d="M5 25.2c2.2 0 2.2-1.4 4.4-1.4s2.2 1.4 4.4 1.4 2.2-1.4 4.4-1.4 2.2 1.4 4.4 1.4 2.2-1.4 4.4-1.4" stroke="var(--signal)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-      Sleepy Shark Tech
+      SleepyShark
     </a>
     <ul>
       <li><a href="#services">Services</a></li>
@@ -206,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div>
         <p class="eyebrow">Backend · Cloud · Applied AI</p>
         <h1>Senior engineering for the systems <em>your revenue runs on.</em></h1>
-        <p class="lede">Sleepy Shark Tech is a senior engineering firm. We design, rebuild and run backend platforms, AWS infrastructure and AI features for companies where an outage or a slow launch costs real money. Our engineers have shipped production systems for J.P. Morgan, Upwork, Warner Bros. and AstraZeneca.</p>
+        <p class="lede">SleepyShark is a senior engineering firm. We design, rebuild and run backend platforms, AWS infrastructure and AI features for companies where an outage or a slow launch costs real money. Our engineers have shipped production systems for J.P. Morgan, Upwork, Warner Bros. and AstraZeneca.</p>
         <div class="cta-row">
           <a class="btn primary" href="#contact">Book a 15-minute call</a>
           <a class="btn ghost" href="#work">See selected work</a>
@@ -227,19 +251,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
-  <div class="clients">
-    <div class="wrap">
-      <p class="label" style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px">Where our engineers have delivered</p>
-      <div class="ind">
-        <div><span class="k">Financial services</span><span class="n">J.P. Morgan</span></div>
-        <div><span class="k">Marketplaces</span><span class="n">Upwork</span></div>
-        <div><span class="k">Healthcare &amp; life sciences</span><span class="n">AstraZeneca · OncoNav</span></div>
-        <div><span class="k">Media &amp; entertainment</span><span class="n">Warner Bros.</span></div>
-        <div><span class="k">Fraud prevention</span><span class="n">Clearsale</span></div>
-        <div><span class="k">Commerce</span><span class="n">Turbo Partners · Match Worn Shirt</span></div>
-        <div><span class="k">Aviation</span><span class="n">AutoEscala</span></div>
-      </div>
-    </div>
+  <div class="clients" aria-label="Clients our engineers have delivered for">
+    <div class="wrap"><p class="clients-label">Where our engineers have delivered</p></div>
+    <div class="marquee"><ul class="marquee-track"><li><div class="lg"><img class="lg-img" src="https://upload.wikimedia.org/wikipedia/commons/a/ad/J_P_Morgan_Logo_2008.svg" alt="J.P. Morgan" style="height:30px" loading="lazy"></div><span class="k">Financial services</span></li><li><div class="lg"><svg viewBox="0 0 512 153" role="img" aria-label="Upwork" class="lg-svg" style="height:30px"><path fill="currentColor" d="M140.107 96.628c-8.321 0-16.118-3.523-23.202-9.258l1.725-8.096l.075-.3c1.536-8.62 6.409-23.089 21.402-23.089c11.244 0 20.39 9.146 20.39 20.39c-.038 11.207-9.183 20.353-20.39 20.353m0-61.395c-19.154 0-33.996 12.444-40.03 32.909c-9.221-13.831-16.193-30.435-20.278-44.416H59.184v53.636c0 10.57-8.621 19.19-19.191 19.19s-19.19-8.62-19.19-19.19V23.726H.186v53.636c-.075 21.965 17.804 39.993 39.768 39.993S79.8 99.327 79.8 77.362v-8.995c4.01 8.358 8.92 16.791 14.88 24.288l-12.632 59.37h21.103l9.145-43.066c8.021 5.135 17.242 8.359 27.812 8.359c22.601 0 41.005-18.516 41.005-41.118c0-22.564-18.404-40.967-41.005-40.967"/><path d="m244.043 37.557l13.306 53.636l14.656-53.636h17.466l-22.526 77.512h-17.467l-13.83-53.974l-13.794 53.936h-17.466L181.86 37.52h17.467l14.655 53.636l13.306-53.636h16.754zm87.22-2.324c-22.676 0-41.042 18.403-41.042 41.042c0 22.677 18.403 41.043 41.042 41.043c22.677 0 41.08-18.366 41.08-41.043c0-22.676-18.403-41.042-41.08-41.042m0 65.218c-13.343 0-24.138-10.795-24.138-24.138s10.832-24.138 24.138-24.138c13.344 0 24.138 10.794 24.138 24.138c0 13.306-10.794 24.138-24.138 24.138m90.968-45.54c-11.731 0-21.214 9.52-21.214 21.214v38.906h-17.58V37.557h17.58v11.919s7.496-11.957 22.901-11.957h5.397v17.392zm58.997 18.366c12.48-7.047 20.952-20.428 20.952-35.758H484.6c0 12.931-10.494 23.426-23.425 23.426h-2.362V.15h-17.578v114.88h17.578V78.524h2.1c1.724 0 3.973 1.125 4.985 2.511l24.962 33.996h21.065z"/></svg></div><span class="k">Marketplaces</span></li><li><div class="lg"><img class="lg-img" src="https://upload.wikimedia.org/wikipedia/commons/7/74/Astrazeneca_text_logo.svg" alt="AstraZeneca" style="height:24px" loading="lazy"></div><span class="k">Healthcare &amp; life sciences</span></li><li><div class="lg"><svg role="img" aria-label="Warner Bros." class="lg-svg" style="height:44px" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5798 10.2379c-.5236 0-.9992.201-2.4648 1.2525v5.6593c2.5407-2.8547 3.2641-4.808 3.2641-5.81-.0026-.7013-.3264-1.1018-.7993-1.1018zm.1998-3.7564c0-1.0047-1.1458-1.8286-2.6646-1.9284v5.234c1.9165-1.1267 2.664-2.2566 2.664-3.3056zm4.5098-2.2211c-.0246-.0998-.05-.1373-.0999-.15l-1.796-.4763-.249-1.0268c-.0127-.0503-.0254-.0878-.0747-.0998l-1.8439-.501-.2238-.9773a.1372.1372 0 00-.1-.1253L12.1154.0111a.6414.6414 0 00-.2372 0l-4.789.8928a.1372.1372 0 00-.0998.1253l-.2245.9773-1.8432.5003c-.05.012-.062.0496-.0747.0998l-.249 1.0268-1.7914.477c-.0493.0127-.0746.0502-.0992.15a12.9347 12.9347 0 00-.2245 2.4301c0 7.214 3.737 13.4768 9.3174 17.209A.2493.2493 0 0012 24a.2493.2493 0 00.1999-.1005c5.5803-3.7322 9.3173-9.995 9.3173-17.209a12.9906 12.9906 0 00-.2284-2.4301zm-9.9922 16.3208c0 .0503-.05.075-.0992.0248-1.3703-1.5774-2.2916-3.5058-2.9144-5.6097l-.9466.6028c-.2491.1755-.4483.1005-.5995-.1748-1.2704-2.254-2.0924-5.9614-2.167-8.565a.4522.4522 0 01.1246-.3255 11.8352 11.8352 0 011.0958-1.1521c.0746-.075.1499-.0255.1499.0998 0 3.2057.5475 6.1858 1.4195 8.1396.0746.15.1492.15.2492.075l.2737-.1754c-.5229-2.329-.822-5.4343-.7474-9.0158 0-.1253.0253-.1755.1-.225a8.7268 8.7268 0 011.195-.6264c.1246-.0502.1499-.0247.1499.075-.0706 5.2086.3544 8.8136 1.2743 11.6938.0247.075.0993.0495.0993-.0255-.05-1.0516-.05-1.978-.05-3.1053l-.0493-8.991c0-.0998.0247-.15.1246-.1748a9.9022 9.9022 0 011.245-.2257.0664.0664 0 01.0557.019.0672.0672 0 01.019.056zm1.4949.0248c-.05.0503-.1.0255-.1-.0248V2.9757a.0672.0672 0 01.019-.056.0664.0664 0 01.0557-.019c3.3373.2257 5.4797 1.6283 5.4797 3.6565a3.4113 3.4113 0 01-.872 2.2774c1.0958.3007 1.5195 1.1273 1.5195 2.2292.002 1.9538-1.4176 5.185-6.1 9.5422Z"/></svg></div><span class="k">Media &amp; entertainment</span></li><li><div class="lg"><span class="wm wm-clear">clear<b>sale</b></span></div><span class="k">Fraud prevention</span></li><li><div class="lg"><span class="wm wm-turbo">TURBO<i>PARTNERS</i></span></div><span class="k">E-commerce</span></li><li><div class="lg"><span class="wm wm-mws">MatchWornShirt</span></div><span class="k">Sports memorabilia</span></li><li><div class="lg"><span class="wm wm-onco">OncoNav</span></div><span class="k">Clinical AI</span></li><li><div class="lg"><span class="wm wm-auto">AutoEscala</span></div><span class="k">Aviation</span></li><li aria-hidden="true"><div class="lg"><img class="lg-img" src="https://upload.wikimedia.org/wikipedia/commons/a/ad/J_P_Morgan_Logo_2008.svg" alt="J.P. Morgan" style="height:30px" loading="lazy"></div><span class="k">Financial services</span></li><li aria-hidden="true"><div class="lg"><svg viewBox="0 0 512 153" role="img" aria-label="Upwork" class="lg-svg" style="height:30px"><path fill="currentColor" d="M140.107 96.628c-8.321 0-16.118-3.523-23.202-9.258l1.725-8.096l.075-.3c1.536-8.62 6.409-23.089 21.402-23.089c11.244 0 20.39 9.146 20.39 20.39c-.038 11.207-9.183 20.353-20.39 20.353m0-61.395c-19.154 0-33.996 12.444-40.03 32.909c-9.221-13.831-16.193-30.435-20.278-44.416H59.184v53.636c0 10.57-8.621 19.19-19.191 19.19s-19.19-8.62-19.19-19.19V23.726H.186v53.636c-.075 21.965 17.804 39.993 39.768 39.993S79.8 99.327 79.8 77.362v-8.995c4.01 8.358 8.92 16.791 14.88 24.288l-12.632 59.37h21.103l9.145-43.066c8.021 5.135 17.242 8.359 27.812 8.359c22.601 0 41.005-18.516 41.005-41.118c0-22.564-18.404-40.967-41.005-40.967"/><path d="m244.043 37.557l13.306 53.636l14.656-53.636h17.466l-22.526 77.512h-17.467l-13.83-53.974l-13.794 53.936h-17.466L181.86 37.52h17.467l14.655 53.636l13.306-53.636h16.754zm87.22-2.324c-22.676 0-41.042 18.403-41.042 41.042c0 22.677 18.403 41.043 41.042 41.043c22.677 0 41.08-18.366 41.08-41.043c0-22.676-18.403-41.042-41.08-41.042m0 65.218c-13.343 0-24.138-10.795-24.138-24.138s10.832-24.138 24.138-24.138c13.344 0 24.138 10.794 24.138 24.138c0 13.306-10.794 24.138-24.138 24.138m90.968-45.54c-11.731 0-21.214 9.52-21.214 21.214v38.906h-17.58V37.557h17.58v11.919s7.496-11.957 22.901-11.957h5.397v17.392zm58.997 18.366c12.48-7.047 20.952-20.428 20.952-35.758H484.6c0 12.931-10.494 23.426-23.425 23.426h-2.362V.15h-17.578v114.88h17.578V78.524h2.1c1.724 0 3.973 1.125 4.985 2.511l24.962 33.996h21.065z"/></svg></div><span class="k">Marketplaces</span></li><li aria-hidden="true"><div class="lg"><img class="lg-img" src="https://upload.wikimedia.org/wikipedia/commons/7/74/Astrazeneca_text_logo.svg" alt="AstraZeneca" style="height:24px" loading="lazy"></div><span class="k">Healthcare &amp; life sciences</span></li><li aria-hidden="true"><div class="lg"><svg role="img" aria-label="Warner Bros." class="lg-svg" style="height:44px" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5798 10.2379c-.5236 0-.9992.201-2.4648 1.2525v5.6593c2.5407-2.8547 3.2641-4.808 3.2641-5.81-.0026-.7013-.3264-1.1018-.7993-1.1018zm.1998-3.7564c0-1.0047-1.1458-1.8286-2.6646-1.9284v5.234c1.9165-1.1267 2.664-2.2566 2.664-3.3056zm4.5098-2.2211c-.0246-.0998-.05-.1373-.0999-.15l-1.796-.4763-.249-1.0268c-.0127-.0503-.0254-.0878-.0747-.0998l-1.8439-.501-.2238-.9773a.1372.1372 0 00-.1-.1253L12.1154.0111a.6414.6414 0 00-.2372 0l-4.789.8928a.1372.1372 0 00-.0998.1253l-.2245.9773-1.8432.5003c-.05.012-.062.0496-.0747.0998l-.249 1.0268-1.7914.477c-.0493.0127-.0746.0502-.0992.15a12.9347 12.9347 0 00-.2245 2.4301c0 7.214 3.737 13.4768 9.3174 17.209A.2493.2493 0 0012 24a.2493.2493 0 00.1999-.1005c5.5803-3.7322 9.3173-9.995 9.3173-17.209a12.9906 12.9906 0 00-.2284-2.4301zm-9.9922 16.3208c0 .0503-.05.075-.0992.0248-1.3703-1.5774-2.2916-3.5058-2.9144-5.6097l-.9466.6028c-.2491.1755-.4483.1005-.5995-.1748-1.2704-2.254-2.0924-5.9614-2.167-8.565a.4522.4522 0 01.1246-.3255 11.8352 11.8352 0 011.0958-1.1521c.0746-.075.1499-.0255.1499.0998 0 3.2057.5475 6.1858 1.4195 8.1396.0746.15.1492.15.2492.075l.2737-.1754c-.5229-2.329-.822-5.4343-.7474-9.0158 0-.1253.0253-.1755.1-.225a8.7268 8.7268 0 011.195-.6264c.1246-.0502.1499-.0247.1499.075-.0706 5.2086.3544 8.8136 1.2743 11.6938.0247.075.0993.0495.0993-.0255-.05-1.0516-.05-1.978-.05-3.1053l-.0493-8.991c0-.0998.0247-.15.1246-.1748a9.9022 9.9022 0 011.245-.2257.0664.0664 0 01.0557.019.0672.0672 0 01.019.056zm1.4949.0248c-.05.0503-.1.0255-.1-.0248V2.9757a.0672.0672 0 01.019-.056.0664.0664 0 01.0557-.019c3.3373.2257 5.4797 1.6283 5.4797 3.6565a3.4113 3.4113 0 01-.872 2.2774c1.0958.3007 1.5195 1.1273 1.5195 2.2292.002 1.9538-1.4176 5.185-6.1 9.5422Z"/></svg></div><span class="k">Media &amp; entertainment</span></li><li aria-hidden="true"><div class="lg"><span class="wm wm-clear">clear<b>sale</b></span></div><span class="k">Fraud prevention</span></li><li aria-hidden="true"><div class="lg"><span class="wm wm-turbo">TURBO<i>PARTNERS</i></span></div><span class="k">E-commerce</span></li><li aria-hidden="true"><div class="lg"><span class="wm wm-mws">MatchWornShirt</span></div><span class="k">Sports memorabilia</span></li><li aria-hidden="true"><div class="lg"><span class="wm wm-onco">OncoNav</span></div><span class="k">Clinical AI</span></li><li aria-hidden="true"><div class="lg"><span class="wm wm-auto">AutoEscala</span></div><span class="k">Aviation</span></li></ul></div>
   </div>
 
   <section id="services">
@@ -280,62 +294,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Selected work</p>
-        <h2>Production systems, from enterprise finance to an airfield hangar.</h2>
+        <h2>Engagements across finance, healthcare, marketplaces and commerce.</h2>
       </div>
       <div class="cases">
         <article class="case">
           <div class="who">Upwork<small>MARKETPLACE</small></div>
           <div>
-            <h3>Rebuilt a high-volume analytics service and led ad product launches</h3>
-            <p>Migrated a stats service off its legacy stack while it kept serving production load, with zero downtime. Wrote the technical design docs and owned delivery end to end for several ad product launches.</p>
+            <h3>Modernized a revenue-critical analytics platform with zero downtime</h3>
+            <p><strong>Challenge.</strong> A legacy statistics service behind the advertising business had to move to a new stack while it kept serving live production traffic.</p>
+            <p><strong>What we delivered.</strong> A re-architected, high-volume analytics service, migrated in place, plus end-to-end technical design and delivery for a portfolio of ad product launches.</p>
           </div>
-          <div class="nums">
-            <div class="num"><b>100M+</b><span>records processed</span></div>
-            <div class="num"><b>99.9%+</b><span>uptime, under 0.2% errors</span></div>
-            <div class="num"><b>~$20M</b><span>annual revenue tied to launches</span></div>
-          </div>
+          <div class="nums"><div class="num"><b>100M+</b><span>records processed</span></div><div class="num"><b>99.9%+</b><span>availability, under 0.2% errors</span></div><div class="num"><b>~$20M</b><span>annual revenue tied to launches</span></div></div>
         </article>
         <article class="case">
-          <div class="who">J.P. Morgan<small>FINANCIAL SERVICES · VIA BLISS APPLICATIONS</small></div>
+          <div class="who">J.P. Morgan<small>FINANCIAL SERVICES</small></div>
           <div>
-            <h3>Enterprise portfolio gateway</h3>
-            <p>Built features for a portfolio gateway inside a globally distributed team, across a C# and Angular stack. Owned feature delivery and ran stakeholder demos.</p>
+            <h3>Enterprise portfolio gateway for a global investment bank</h3>
+            <p><strong>Challenge.</strong> Institutional clients needed a single, reliable gateway to their portfolios, built to a tier-1 bank&#39;s standards for security, review and release.</p>
+            <p><strong>What we delivered.</strong> Feature engineering across the C# and Angular platform inside a globally distributed delivery team, with ownership of features from design to stakeholder sign-off.</p>
           </div>
-          <div class="nums">
-            <div class="num"><b>C# · Angular</b><span>enterprise stack</span></div>
-          </div>
+          <div class="nums"><div class="num"><b>Tier-1</b><span>global investment bank</span></div><div class="num"><b>Multi-region</b><span>distributed delivery team</span></div></div>
         </article>
         <article class="case">
-          <div class="who">OncoNav<small>CLINICAL AI</small></div>
+          <div class="who">OncoNav<small>HEALTHCARE · CLINICAL AI</small></div>
           <div>
-            <h3>Multi-tenant oncology navigation platform</h3>
-            <p>Backend architecture for a clinical SaaS: a NestJS backend, a FastAPI AI service, and a four-layer triage stack that runs clinical rules, validated scores and a LightGBM model. Encrypted patient data under LGPD, TISS billing and full audit logs, on AWS through Terraform.</p>
+            <h3>A clinical AI platform built for regulated patient data</h3>
+            <p><strong>Challenge.</strong> Oncology care teams needed to triage patient-reported symptoms quickly and safely, with data protection that satisfies Brazilian health and privacy regulation.</p>
+            <p><strong>What we delivered.</strong> A multi-tenant platform with a four-layer triage engine that combines clinical rules, validated risk scores and a machine-learning model, plus encrypted patient data, insurer billing integration, full audit trails and infrastructure as code on AWS.</p>
           </div>
-          <div class="nums">
-            <div class="num"><b>40+</b><span>backend modules</span></div>
-            <div class="num"><b>47</b><span>data models with audit logging</span></div>
-          </div>
+          <div class="nums"><div class="num"><b>40+</b><span>platform services and modules</span></div><div class="num"><b>LGPD</b><span>compliant patient data layer</span></div></div>
         </article>
         <article class="case">
           <div class="who">AutoEscala<small>AVIATION</small></div>
           <div>
-            <h3>Daily flight scheduling for an air club</h3>
-            <p>Builds the club's daily schedule automatically, with checks for weight and balance, 50-hour inspections and instructor duty limits under aviation labor law. It includes a front-desk agenda and a live board in the hangar.</p>
+            <h3>Automated daily operations scheduling for a flight training organization</h3>
+            <p><strong>Challenge.</strong> Building the daily schedule for a large training fleet took hours of manual work, under strict maintenance and crew duty-time regulation.</p>
+            <p><strong>What we delivered.</strong> A scheduling engine that enforces weight and balance, inspection intervals and crew duty limits automatically, with a front-desk agenda and a live operations board.</p>
           </div>
-          <div class="nums">
-            <div class="num"><b>22</b><span>aircraft and 4 simulators</span></div>
-            <div class="num"><b>3–4 h</b><span>of manual scheduling saved daily</span></div>
-          </div>
+          <div class="nums"><div class="num"><b>22</b><span>aircraft and 4 simulators scheduled</span></div><div class="num"><b>3–4 h</b><span>of manual planning removed daily</span></div></div>
         </article>
         <article class="case">
           <div class="who">Turbo Partners<small>E-COMMERCE</small></div>
           <div>
-            <h3>First commercial Shopify app, from zero to production</h3>
-            <p>Delivered a Shopify app that unifies commerce data and metrics for merchants, and led the engineering team behind it, with clients in the US, Portugal and Uruguay.</p>
+            <h3>Took a commerce analytics product from concept to first commercial release</h3>
+            <p><strong>Challenge.</strong> The company needed its first commercial software product to give merchants one view of their sales and marketing data.</p>
+            <p><strong>What we delivered.</strong> A Shopify app built from zero to production, together with the engineering leadership, delivery process and team development behind it.</p>
           </div>
-          <div class="nums">
-            <div class="num"><b>3</b><span>countries served</span></div>
-          </div>
+          <div class="nums"><div class="num"><b>0 → 1</b><span>first commercial product shipped</span></div><div class="num"><b>3</b><span>countries served at launch</span></div></div>
         </article>
       </div>
     </div>
@@ -435,7 +440,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </div>
         </div>
         <dl class="company">
-          <dt>Company</dt><dd>Sleepy Shark Tech Consulting<br>(Shark &amp; Petersons LTDA)</dd>
+          <dt>Company</dt><dd>SleepyShark Tech Consulting</dd>
           <dt>Office</dt><dd>Av. Paulista, 1471, sala 1110<br>São Paulo, SP, Brazil</dd>
           <dt>Tax ID</dt><dd>CNPJ 49.559.091/0001-99</dd>
           <dt>Founded</dt><dd>2023</dd>
@@ -446,7 +451,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Sleepy Shark Tech Consulting</span><span>Backend · Cloud · Applied AI · Embedded teams</span></div>
+  <div class="wrap"><span>© 2026 SleepyShark Tech Consulting</span><span>Backend · Cloud · Applied AI · Embedded teams</span></div>
 </footer>
 
 <script>
