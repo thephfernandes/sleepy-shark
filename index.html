@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sleepy Shark Tech Consulting</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://sleepyshark.tech/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sleepyshark.tech/">
+<meta property="og:title" content="Sleepy Shark Tech Consulting">
+<meta property="og:description" content="Senior engineering for the systems your revenue runs on: backend platforms, cloud infrastructure and applied AI.">
+<meta property="og:image" content="https://sleepyshark.tech/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Senior engineering firm for backend platforms, cloud infrastructure and applied AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +34,7 @@
   --accent:#4CC2C8; --accent-ink:#04191C; --signal:#F0A257; --band:#050D12; --band-ink:#DCE7EB; --band-muted:#7F98A3; color-scheme:dark}
 
 *{box-sizing:border-box}
+html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:var(--max);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -67,7 +75,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 .facts span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-right:8px;vertical-align:middle}
 
 /* readout: production record */
-.readout{background:var(--band);color:var(--band-ink);border-radius:18px;padding:22px;font-family:var(--mono);font-size:13px;margin:0}
+.readout{border:1px solid var(--line);background:var(--band);color:var(--band-ink);border-radius:18px;padding:22px;font-family:var(--mono);font-size:13px;margin:0}
 .readout-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--band-ink) 16%,transparent);color:var(--band-muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .readout-top b{color:var(--band-ink);font-weight:500}
 .rows{display:grid}
@@ -338,7 +346,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="sec-head">
         <p class="eyebrow">Ways to start</p>
         <h2>Begin with a defined problem and a fixed price.</h2>
-        <p class="lede">Most long-term clients started with one of these. Scope and price are agreed in writing before we begin, and you own everything we produce.</p>
+        <p class="lede">A good first project is one of these. Scope and price are agreed in writing before we begin, and you own everything we produce.</p>
       </div>
       <div class="offer-grid">
         <article class="offer feature">
